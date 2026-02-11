@@ -1,0 +1,49 @@
+
+
+"" Présentation ""
+
+C’est une mini-application SaaS qui permet à deux clients indépendants (tenant A et tenant B) de chercher des informations dans leurs propres documents.
+
+Chaque client a des documents séparés et ne peut pas rechercher ou accéder aux documents d'un autre client.
+
+L’API gère l’authentification via une clé API (X-API-KEY) et garantit que les réponses sont limitées au client connecté.
+
+---
+
+" Stack utilisée"
+
+- Python
+- FastAPI pour le backend
+- Streamlit pour l’interface simple
+- TF-IDF (AI search) pour trouver les réponses dans les documents
+
+
+
+Clés disponibles :
+
+- tenantA_key → client A  
+- tenantB_key → client B
+
+Le backend :  
+
+1. Identifie le client via la clé  
+2. Charge uniquement ses documents  
+3. Cherche uniquement dans son espace  
+4. Empêche l’accès aux documents de l’autre client  
+
+Le client n'est jamais indiqué dans le Body.
+
+
+"" Lancer le projet""
+
+""1. Créer l’environnement""
+
+```bash
+python -m venv venv
+# activer le venv selon ton OS
+pip install fastapi uvicorn streamlit scikit-learn requests
+
+""é. lancer l'environnement streamlit""
+
+## lancer l'interface streamlit
+streamlit run interface/app.py
